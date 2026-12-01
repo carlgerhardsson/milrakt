@@ -1,9 +1,9 @@
 # Sessionsstatus — Milräknar-projektet
-*Senast uppdaterad: 2026-10-28 (🛡️ säkerhetsuppdateringar #2 + #6, se nedan — ingen funktionell ändring). Föregående: 2026-03-28*
+*Senast uppdaterad: 2026-12-01 (🛡️ säkerhetsuppdatering #11, se nedan — ingen funktionell ändring). Föregående: 2026-03-28*
 
 ---
 
-## 🛡️ SÄKERHETSUPPDATERINGAR (2026-10-26 – 2026-10-28, Säkerhetsvakten)
+## 🛡️ SÄKERHETSUPPDATERINGAR (2026-10-26 – 2026-12-01, Säkerhetsvakten)
 Gjord utanför feature-flödet, godkänd och mergad av Carl. **Ingen applogik ändrad.**
 
 | PR | Ändring | Läge |
@@ -11,6 +11,7 @@ Gjord utanför feature-flödet, godkänd och mergad av Carl. **Ingen applogik ä
 | #1 | Deploy-workflow **Node 20 → 22** + `check-latest: true` (Node 20 är EOL, Brotli CVE-2026-111497). `npm audit fix` utan major: 2 kritiska + 6 höga → 2 kritiska + 1 hög | Mergad 2026-10-26, Pages-deploy grön |
 | #2 | Ny `.github/dependabot.yml`: veckovis bevakning av **npm** (minor/patch i en grupp-PR, major separat) och **GitHub Actions** (en grupp-PR). Ingen kod ändrad | Mergad 2026-10-28 |
 | #6 | **vite 5 → 8.3.5, vitest 1 → 5.0.5**, `@types/node` → ^22. `build.target` låst till Vite 5:s standard (`es2020`/`safari14`) för äldre iPhones | Mergad 2026-10-28 på Carls OK, Pages-deploy grön. `npm audit`: 0 sårbarheter |
+| #11 | `cross-spawn` 7.0.6 → **7.1.2** (bara `package-lock.json`). GHSA-ghv9-86vm-4v8m / CVE-2026-137199, kritisk men bara Windows; bara dev (eslint). Ingen kod ändrad | Mergad 2026-12-01 (`ced0ca8`) på Carls "merga". Pages-deploy grön. `npm audit`: 0 höga/kritiska (7 medel i dev) |
 
 - **Produktionskoden har 0 sårbarheter.** Appen har inga runtime-beroenden.
 - **Utvecklingsverktygen är rensade (#6): 0 sårbarheter.** Regler för ny kod: Vitest 5 och Vite 8 gäller, och `build.target` ska inte höjas utan ett beslut (iPhone-stöd). `@types/node` följer Node 22 (deployen). Dependabot #8 och #9 stängdes eftersom de ersattes av #6.
