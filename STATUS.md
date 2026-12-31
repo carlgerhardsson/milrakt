@@ -1,9 +1,9 @@
 # Sessionsstatus — Milräknar-projektet
-*Senast uppdaterad: 2026-12-14 (🛡️ säkerhetsuppdatering #12, se nedan — ingen funktionell ändring). Föregående: 2026-03-28*
+*Senast uppdaterad: 2026-12-31 (🛡️ säkerhetsuppdatering #13, se nedan — ingen funktionell ändring). Föregående: 2026-03-28*
 
 ---
 
-## 🛡️ SÄKERHETSUPPDATERINGAR (2026-10-26 – 2026-12-14, Säkerhetsvakten)
+## 🛡️ SÄKERHETSUPPDATERINGAR (2026-10-26 – 2026-12-31, Säkerhetsvakten)
 Gjord utanför feature-flödet, godkänd och mergad av Carl. **Ingen applogik ändrad.**
 
 | PR | Ändring | Läge |
@@ -13,7 +13,9 @@ Gjord utanför feature-flödet, godkänd och mergad av Carl. **Ingen applogik ä
 | #6 | **vite 5 → 8.3.5, vitest 1 → 5.0.5**, `@types/node` → ^22. `build.target` låst till Vite 5:s standard (`es2020`/`safari14`) för äldre iPhones | Mergad 2026-10-28 på Carls OK, Pages-deploy grön. `npm audit`: 0 sårbarheter |
 | #11 | `cross-spawn` 7.0.6 → **7.1.2** (bara `package-lock.json`). GHSA-ghv9-86vm-4v8m / CVE-2026-137199, kritisk men bara Windows; bara dev (eslint). Ingen kod ändrad | Mergad 2026-12-01 (`ced0ca8`) på Carls "merga". Pages-deploy grön. `npm audit`: 0 höga/kritiska (7 medel i dev) |
 | #12 | **vite 8.3.5 → 8.3.8** (`package.json` `^8.3.8` + `package-lock.json`). CVE-2026-140097: kodinjektion i Vites **dev-server**, **aktivt utnyttjad** (CISA KEV 2026-12-11), fixad i 8.3.7. Bara `npm run dev` berördes — den byggda sidan på GitHub Pages påverkades inte. Ingen kod ändrad | Mergad 2026-12-14 (`4a488ad`) på Carls "merga". Lokalt före PR: typkontroll, 6/6 tester och bygge gröna (repot har ingen PR-CI). Pages-deploy grön 2026-12-14 |
+| #13 | `js-yaml` 4.3.2 → **4.3.3** (bara `package-lock.json`, `npm update js-yaml`). GHSA-2xrw-5p2q-h55j / CVE-2026-162278, HIGH (okontrollerad resursförbrukning); bara dev (eslint), följer inte med till GitHub Pages. Ingen kod ändrad | Mergad 2026-12-31 (`29526fa`) av Säkerhetsvakten på Carls "ja". Lokalt före PR: typkontroll, lint, 6/6 tester och bygge gröna (repot har ingen PR-CI). Pages-deploy grön 2026-12-31 |
 
+- **Kvar (inte gjort):** inget högt eller kritiskt — `npm audit` 8 medel i dev.
 - **Produktionskoden har 0 sårbarheter.** Appen har inga runtime-beroenden.
 - **Utvecklingsverktygen är rensade (#6): 0 sårbarheter.** Regler för ny kod: Vitest 5 och Vite 8 gäller (**golv vite 8.3.8**, #12 — sänk inte under 8.3.7; kör `npm install` efter pull innan `npm run dev`), och `build.target` ska inte höjas utan ett beslut (iPhone-stöd). `@types/node` följer Node 22 (deployen). Dependabot #8 och #9 stängdes eftersom de ersattes av #6.
 - **Dependabot är nu på (#2):** räkna med veckovisa Dependabot-PR:er för npm och GitHub Actions (t.ex. `actions/checkout@v4`, `setup-node@v4`). Majorhöjningar (vite 8 / vitest 5) kommer som egna PR:er och kräver test före merge. Dependabots *security updates* i repo-inställningarna är fortfarande avstängda.
